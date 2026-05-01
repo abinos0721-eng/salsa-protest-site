@@ -1,0 +1,875 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Salsa y Protesta — Guía de Investigación</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=DM+Sans:wght@300;400;500&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --borgona: #5B0F1A;
+    --borgona-light: #7a1525;
+    --dorado: #B08A3E;
+    --dorado-light: #d4a84e;
+    --carbon: #1C1C1C;
+    --crema: #F4EDE4;
+    --naranja: #C4511A;
+    --verde: #1a4a35;
+    --morado: #3d1a5e;
+    --text: #2a1a10;
+    --bg: #faf6f0;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    overflow-x: hidden;
+  }
+
+  /* HERO */
+  .hero {
+    background: var(--carbon);
+    color: var(--crema);
+    padding: 3rem 2rem 2.5rem;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background: repeating-linear-gradient(
+      -45deg,
+      transparent,
+      transparent 40px,
+      rgba(176,138,62,0.04) 40px,
+      rgba(176,138,62,0.04) 41px
+    );
+  }
+
+  .hero-inner {
+    max-width: 860px;
+    margin: 0 auto;
+    position: relative;
+    z-index: 1;
+  }
+
+  .hero-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.72rem;
+    letter-spacing: 0.2em;
+    color: var(--dorado);
+    text-transform: uppercase;
+    margin-bottom: 1rem;
+  }
+
+  .hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2rem, 5vw, 3.4rem);
+    font-weight: 900;
+    line-height: 1.1;
+    margin-bottom: 0.8rem;
+  }
+
+  .hero h1 span { color: var(--dorado); font-style: italic; }
+
+  .thesis-box {
+    margin-top: 1.6rem;
+    border-left: 3px solid var(--dorado);
+    padding: 1rem 1.2rem;
+    background: rgba(176,138,62,0.08);
+    border-radius: 0 6px 6px 0;
+  }
+
+  .thesis-box p {
+    font-size: 0.97rem;
+    line-height: 1.65;
+    color: var(--crema);
+    opacity: 0.9;
+  }
+
+  .thesis-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.65rem;
+    letter-spacing: 0.15em;
+    color: var(--dorado);
+    text-transform: uppercase;
+    margin-bottom: 0.5rem;
+  }
+
+  /* NAV TABS */
+  .nav-tabs {
+    background: var(--borgona);
+    display: flex;
+    overflow-x: auto;
+    scrollbar-width: none;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    box-shadow: 0 2px 12px rgba(0,0,0,0.25);
+  }
+  .nav-tabs::-webkit-scrollbar { display: none; }
+
+  .tab-btn {
+    background: none;
+    border: none;
+    color: rgba(244,237,228,0.6);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.78rem;
+    font-weight: 500;
+    letter-spacing: 0.05em;
+    padding: 0.85rem 1.3rem;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: all 0.2s;
+    border-bottom: 3px solid transparent;
+    text-transform: uppercase;
+  }
+
+  .tab-btn:hover { color: var(--crema); background: rgba(255,255,255,0.05); }
+  .tab-btn.active { color: var(--dorado); border-bottom-color: var(--dorado); background: rgba(176,138,62,0.1); }
+
+  /* CONTENT AREA */
+  .content {
+    max-width: 860px;
+    margin: 0 auto;
+    padding: 2rem 1.5rem 4rem;
+  }
+
+  .section { display: none; animation: fadeUp 0.35s ease; }
+  .section.active { display: block; }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(12px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  /* SECTION HEADER */
+  .sec-header {
+    display: flex;
+    align-items: flex-start;
+    gap: 1rem;
+    margin-bottom: 1.8rem;
+    padding-bottom: 1rem;
+    border-bottom: 1px solid rgba(0,0,0,0.08);
+  }
+
+  .sec-dot {
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    flex-shrink: 0;
+    margin-top: 0.3rem;
+  }
+
+  .sec-header h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.7rem;
+    font-weight: 700;
+    line-height: 1.2;
+  }
+
+  /* RESEARCH CARD */
+  .card {
+    background: #fff;
+    border-radius: 10px;
+    padding: 1.4rem 1.5rem;
+    margin-bottom: 1.2rem;
+    border: 1px solid rgba(0,0,0,0.06);
+    box-shadow: 0 1px 4px rgba(0,0,0,0.05);
+    transition: box-shadow 0.2s;
+  }
+  .card:hover { box-shadow: 0 4px 16px rgba(0,0,0,0.1); }
+
+  .card-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.65rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--dorado);
+    margin-bottom: 0.5rem;
+  }
+
+  .card h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.1rem;
+    margin-bottom: 0.6rem;
+    color: var(--carbon);
+  }
+
+  .card p {
+    font-size: 0.9rem;
+    line-height: 1.65;
+    color: #4a3a2a;
+  }
+
+  /* SOURCE TAG */
+  .source-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    background: var(--borgona);
+    color: var(--crema);
+    font-family: 'DM Mono', monospace;
+    font-size: 0.62rem;
+    padding: 0.25rem 0.6rem;
+    border-radius: 30px;
+    margin-top: 0.8rem;
+    text-decoration: none;
+    letter-spacing: 0.06em;
+  }
+  .source-tag.gold { background: var(--dorado); color: #1c1c1c; }
+  .source-tag.green { background: var(--verde); }
+  .source-tag.purple { background: var(--morado); }
+  .source-tag.orange { background: var(--naranja); }
+
+  /* SONG CARD */
+  .song-card {
+    border-left: 4px solid var(--dorado);
+    background: #fff9f0;
+    border-radius: 0 8px 8px 0;
+    padding: 1.2rem 1.4rem;
+    margin-bottom: 1rem;
+  }
+
+  .song-title {
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    font-size: 1.15rem;
+    color: var(--borgona);
+    margin-bottom: 0.25rem;
+  }
+
+  .song-artist {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.7rem;
+    color: var(--dorado);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    margin-bottom: 0.7rem;
+  }
+
+  .song-card p { font-size: 0.88rem; line-height: 1.6; color: #4a3a2a; }
+
+  .song-card .nuance {
+    margin-top: 0.7rem;
+    padding-top: 0.7rem;
+    border-top: 1px dashed rgba(0,0,0,0.1);
+    font-size: 0.83rem;
+    color: #6a5a4a;
+    font-style: italic;
+  }
+
+  /* TIMELINE */
+  .timeline { position: relative; padding-left: 1.8rem; }
+  .timeline::before {
+    content: '';
+    position: absolute;
+    left: 0.4rem;
+    top: 0;
+    bottom: 0;
+    width: 2px;
+    background: linear-gradient(to bottom, var(--borgona), var(--dorado), var(--verde));
+  }
+
+  .tl-item {
+    position: relative;
+    margin-bottom: 1.5rem;
+  }
+
+  .tl-dot {
+    position: absolute;
+    left: -1.5rem;
+    top: 0.3rem;
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: var(--dorado);
+    border: 2px solid var(--bg);
+  }
+
+  .tl-year {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.72rem;
+    color: var(--dorado);
+    letter-spacing: 0.1em;
+    margin-bottom: 0.2rem;
+  }
+
+  .tl-item h4 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1rem;
+    margin-bottom: 0.3rem;
+  }
+
+  .tl-item p { font-size: 0.87rem; line-height: 1.6; color: #4a3a2a; }
+
+  /* MAP SECTION */
+  .map-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+    gap: 1rem;
+    margin-bottom: 1.5rem;
+  }
+
+  .map-pin {
+    background: #fff;
+    border-radius: 10px;
+    padding: 1.2rem;
+    border: 1px solid rgba(0,0,0,0.07);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .map-pin::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0;
+    width: 100%; height: 4px;
+  }
+
+  .map-pin.cuba::before { background: var(--borgona); }
+  .map-pin.ny::before { background: var(--dorado); }
+  .map-pin.pr::before { background: var(--verde); }
+  .map-pin.cali::before { background: var(--naranja); }
+
+  .map-pin .pin-emoji { font-size: 1.5rem; margin-bottom: 0.5rem; }
+  .map-pin h4 { font-family: 'Playfair Display', serif; font-size: 1rem; margin-bottom: 0.4rem; }
+  .map-pin p { font-size: 0.84rem; line-height: 1.55; color: #5a4a3a; }
+  .map-pin .pin-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.62rem;
+    color: var(--dorado);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    margin-bottom: 0.3rem;
+  }
+
+  /* BIBLIOGRAPHY */
+  .bib-entry {
+    background: #fff;
+    border-radius: 8px;
+    padding: 1rem 1.2rem;
+    margin-bottom: 0.8rem;
+    border-left: 3px solid var(--dorado);
+    font-size: 0.86rem;
+    line-height: 1.65;
+    color: #3a2a1a;
+  }
+
+  .bib-entry .bib-type {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.62rem;
+    color: var(--dorado);
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    margin-bottom: 0.3rem;
+  }
+
+  .bib-entry em { color: var(--borgona); }
+
+  /* CHECKLIST */
+  .checklist-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.85rem;
+    padding: 0.8rem 0;
+    border-bottom: 1px solid rgba(0,0,0,0.06);
+    cursor: pointer;
+  }
+
+  .check-box {
+    width: 18px;
+    height: 18px;
+    border: 2px solid var(--borgona);
+    border-radius: 3px;
+    flex-shrink: 0;
+    margin-top: 0.1rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.2s;
+    color: #fff;
+    font-size: 0.75rem;
+  }
+
+  .checklist-item.done .check-box {
+    background: var(--borgona);
+  }
+
+  .checklist-item.done .check-text {
+    opacity: 0.45;
+    text-decoration: line-through;
+  }
+
+  .check-text { font-size: 0.9rem; line-height: 1.5; }
+
+  .progress-bar-wrap {
+    background: rgba(0,0,0,0.07);
+    border-radius: 30px;
+    height: 8px;
+    margin-bottom: 0.4rem;
+    overflow: hidden;
+  }
+
+  .progress-bar {
+    height: 100%;
+    background: linear-gradient(90deg, var(--borgona), var(--dorado));
+    border-radius: 30px;
+    transition: width 0.4s ease;
+  }
+
+  .progress-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.68rem;
+    color: #6a5a4a;
+    letter-spacing: 0.08em;
+    margin-bottom: 1.2rem;
+  }
+
+  /* PILLS */
+  .pill-row { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 0.8rem; }
+  .pill {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.65rem;
+    padding: 0.25rem 0.65rem;
+    border-radius: 30px;
+    letter-spacing: 0.07em;
+    text-transform: uppercase;
+  }
+  .pill.red { background: rgba(91,15,26,0.1); color: var(--borgona); }
+  .pill.gold { background: rgba(176,138,62,0.15); color: #8a6420; }
+  .pill.green { background: rgba(26,74,53,0.1); color: var(--verde); }
+
+  /* RESPONSIVE */
+  @media (max-width: 600px) {
+    .nav-tabs { gap: 0; }
+    .tab-btn { padding: 0.75rem 0.85rem; font-size: 0.7rem; }
+    .content { padding: 1.5rem 1rem 3rem; }
+    .sec-header h2 { font-size: 1.35rem; }
+    .hero { padding: 2.2rem 1.2rem 2rem; }
+  }
+</style>
+</head>
+<body>
+
+<div class="hero">
+  <div class="hero-inner">
+    <div class="hero-label">🌎 Guía de Investigación · Ciencias Sociales · Nivel Universitario</div>
+    <h1>Salsa y <span>Protesta</span><br>Música, Identidad y Resistencia</h1>
+    <div class="thesis-box">
+      <div class="thesis-label">📌 Tesis Central</div>
+      <p>La salsa ha funcionado como un género de protesta social, cultural y política al documentar la marginalización urbana, denunciar desigualdades estructurales y afirmar identidades afro-latinas en contextos transnacionales.</p>
+    </div>
+  </div>
+</div>
+
+<nav class="nav-tabs" role="tablist">
+  <button class="tab-btn active" onclick="showTab('origen')" role="tab">Origen</button>
+  <button class="tab-btn" onclick="showTab('canciones')" role="tab">Canciones Clave</button>
+  <button class="tab-btn" onclick="showTab('identidad')" role="tab">Identidad</button>
+  <button class="tab-btn" onclick="showTab('ruta')" role="tab">Ruta Geográfica</button>
+  <button class="tab-btn" onclick="showTab('comercial')" role="tab">Comercialización</button>
+  <button class="tab-btn" onclick="showTab('fuentes')" role="tab">Fuentes</button>
+  <button class="tab-btn" onclick="showTab('checklist')" role="tab">✓ Progreso</button>
+</nav>
+
+<div class="content">
+
+  <!-- ORIGEN -->
+  <section class="section active" id="origen">
+    <div class="sec-header">
+      <div class="sec-dot" style="background:var(--carbon)"></div>
+      <div>
+        <h2>Origen y Contexto Histórico</h2>
+        <p style="font-size:0.85rem;color:#7a6a5a;margin-top:0.3rem;">Nueva York, años 60–70 · Diáspora caribeña · Fania Records</p>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-label">Contexto social</div>
+      <h3>El Barrio como cuna de la salsa</h3>
+      <p>La salsa emergió en los años 70 en el Bronx y Spanish Harlem como respuesta musical a la pobreza, el racismo y la exclusión social que enfrentaban los inmigrantes caribeños. Según el académico Marisol Berríos-Miranda, la salsa surgió como una forma de liberación cultural que capturaba la vida cotidiana del barrio, fusionando influencias afrocubanas y puertorriqueñas con la urgencia urbana de Nueva York.</p>
+      <div class="pill-row">
+        <span class="pill red">Diáspora</span>
+        <span class="pill gold">Identidad</span>
+        <span class="pill green">Resistencia</span>
+      </div>
+      <a class="source-tag" href="https://www.academia.edu/2940591/Salsa_Music_as_Expressive_Liberation" target="_blank">📄 Berríos-Miranda · Salsa as Expressive Liberation (Academia.edu)</a>
+    </div>
+
+    <div class="card">
+      <div class="card-label">Condiciones históricas</div>
+      <h3>Por qué los años 70 fueron el momento exacto</h3>
+      <p>La popularidad de la salsa fue resultado de la confluencia de varios factores: el estatus colonial de Puerto Rico, los movimientos de derechos civiles y orgullo negro en EE.UU., la promesa de la Revolución Cubana para las clases bajas, la migración urbana y la necesidad de una alternativa latina a la hegemonía del rock anglosajón.</p>
+      <a class="source-tag" href="https://www.academia.edu/2940591/Salsa_Music_as_Expressive_Liberation" target="_blank">📄 Berríos-Miranda · Academia.edu</a>
+    </div>
+
+    <div class="card">
+      <div class="card-label">Institución clave</div>
+      <h3>Fania Records: el sello de la resistencia</h3>
+      <p>Fundada en 1964 por Johnny Pacheco y Jerry Masucci, Fania Records se convirtió en el sello dominante de la salsa, controlando entre el 66% y el 80% del mercado de música tropical latina para mediados de los 70. Según el investigador Felix Padilla, Fania promovió un proceso de "latinización" que unificó a comunidades puertorriqueñas, dominicanas y caribeñas bajo una identidad panlatina común.</p>
+      <a class="source-tag" href="https://www.academia.edu/34156834/Fania_Records_and_its_Nuyorican_Imaginary" target="_blank">📄 Negrón · Fania Records & Nuyorican Imaginary (Academia.edu)</a>
+      <a class="source-tag gold" href="https://www.npr.org/2014/10/08/354345040/on-fania-records-and-the-music-that-made-it-matter" target="_blank">🎙 NPR · Fania Records</a>
+    </div>
+
+    <div class="card">
+      <div class="card-label">Activismo político directo</div>
+      <h3>Los Young Lords y la salsa como movilización</h3>
+      <p>El National Park Service documenta cómo los Young Lords — organización política puertorriqueña en Nueva York — utilizaron la salsa como herramienta de movilización social. Músicos como Eddie Palmieri, inspirado por el movimiento de derechos civiles y el Black Power, creó sonidos que hablaban directamente a los activistas nuyorricanos en Harlem.</p>
+      <a class="source-tag" href="https://www.nps.gov/articles/000/salsa-music-and-social-movements.htm" target="_blank">🏛 National Park Service · Salsa & Social Movements</a>
+    </div>
+
+    <div class="timeline" style="margin-top:1.8rem;">
+      <div class="tl-item">
+        <div class="tl-dot"></div>
+        <div class="tl-year">1964</div>
+        <h4>Fania Records se funda en Nueva York</h4>
+        <p>Johnny Pacheco vende sus primeros discos desde el maletero de su carro.</p>
+      </div>
+      <div class="tl-item">
+        <div class="tl-dot" style="background:var(--borgona)"></div>
+        <div class="tl-year">1971–72</div>
+        <h4><em>Our Latin Thing</em> — el manifiesto visual</h4>
+        <p>Film documental que presenta la salsa como expresión de identidad social urbana latina. Las Fania All-Stars llenan el Yankee Stadium con 35,000–45,000 personas en 1973.</p>
+      </div>
+      <div class="tl-item">
+        <div class="tl-dot" style="background:var(--naranja)"></div>
+        <div class="tl-year">1978</div>
+        <h4><em>Siembra</em> — el álbum más vendido en la historia de la salsa</h4>
+        <p>Colón & Blades lanzan el disco que redefine el género. "Pedro Navaja" y "Plástico" se convierten en himnos de protesta.</p>
+      </div>
+      <div class="tl-item">
+        <div class="tl-dot" style="background:var(--verde)"></div>
+        <div class="tl-year">1989</div>
+        <h4>"El Gran Varón" rompe barreras de género</h4>
+        <p>Willie Colón aborda el VIH/SIDA y la identidad transgénero en el último álbum de Fania.</p>
+      </div>
+      <div class="tl-item">
+        <div class="tl-dot" style="background:var(--morado)"></div>
+        <div class="tl-year">1980s–90s</div>
+        <h4>Comercialización: salsa romántica</h4>
+        <p>El contenido político disminuye pero el legado de protesta permanece en el canon.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- CANCIONES CLAVE -->
+  <section class="section" id="canciones">
+    <div class="sec-header">
+      <div class="sec-dot" style="background:var(--naranja)"></div>
+      <div>
+        <h2>Canciones Clave y su Análisis</h2>
+        <p style="font-size:0.85rem;color:#7a6a5a;margin-top:0.3rem;">Letras como documentos históricos y crítica social</p>
+      </div>
+    </div>
+
+    <div class="song-card">
+      <div class="song-title">"Pedro Navaja" (1978)</div>
+      <div class="song-artist">Rubén Blades & Willie Colón · Álbum: Siembra</div>
+      <p>Inspirada en "Mack the Knife" de Bertolt Brecht, la canción narra el crimen callejero en Nueva York no como sensacionalismo sino como crónica social. El personaje Pedro Navaja representa a los marginalizados forzados a la criminalidad por la desigualdad estructural. La canción se reconoce en toda Hispanoamérica porque retrata escenas comunes a estas sociedades, aunque técnicamente ocurre en Nueva York.</p>
+      <div class="nuance">⚠️ Matiz académico: Los investigadores del <em>Journal of Cross-Cultural Image Studies</em> analizan la canción usando metodología brechtiana (Gestus), argumentando que Blades no solo adapta a Brecht sino que lo latiniza, creando una nueva semiótica de la marginalidad urbana.</div>
+      <div style="margin-top:0.8rem;">
+        <a class="source-tag" href="https://journals.library.ualberta.ca/imaginations/index.php/imaginations/article/view/27288" target="_blank">📄 Imaginations Journal · análisis brechtiano</a>
+        <a class="source-tag gold" href="https://en.wikipedia.org/wiki/Siembra" target="_blank">📖 Wikipedia · Siembra</a>
+      </div>
+    </div>
+
+    <div class="song-card">
+      <div class="song-title">"Plástico" (1978)</div>
+      <div class="song-artist">Rubén Blades & Willie Colón · Álbum: Siembra</div>
+      <p>Ejemplo central de la "salsa consciente", "Plástico" satiriza el materialismo, el racismo y la superficialidad que amenazan los valores morales de las comunidades latinas. Musicalmente, la canción comienza con un intro de disco-funk que subvierte las expectativas y pasa a patrones afrocubanos y bomba puertorriqueña — la estructura misma de la canción es una crítica a la asimilación cultural.</p>
+      <div class="nuance">💡 Para tu paper: El uso de la bomba en la coda no es accidental — es un acto político de reafirmación de la identidad afro-puertorriqueña dentro de un género comercial.</div>
+      <a class="source-tag" href="https://www.ebsco.com/research-starters/music/ruben-blades" target="_blank">📄 EBSCO Research Starters · Rubén Blades</a>
+    </div>
+
+    <div class="song-card">
+      <div class="song-title">"Juanito Alimaña" (1975)</div>
+      <div class="song-artist">Héctor Lavoe & Willie Colón</div>
+      <p>Al igual que "Pedro Navaja", retrata la marginalidad del barrio latino en Nueva York. El personaje de Juanito no es glorificado sino presentado como producto de un sistema que excluye. Jonathan Ritter (SAGE Journals, 2023) ubica estas canciones dentro de una tradición latinoamericana de "canciones de protesta" como archivos orales de memoria colectiva y resistencia.</p>
+      <a class="source-tag orange" href="https://journals.sagepub.com/doi/10.1177/0094582X231201636" target="_blank">📄 SAGE Journals · Ritter 2023 · Música y Movimientos Sociales</a>
+    </div>
+
+    <div class="song-card">
+      <div class="song-title">"El Gran Varón" (1989)</div>
+      <div class="song-artist">Willie Colón · Álbum: Top Secrets (último de Fania)</div>
+      <p>Escrita por el panameño Omar Alfanno, la canción narra la historia de Simón, una mujer transgénero rechazada por su padre que muere de SIDA en un hospital de Nueva York. En el contexto de los 80 — cuando el SIDA devastaba a comunidades LGBTQ+ y pocas voces en la música latina los nombraban — la canción fue un acto radical de visibilización. Recibió nominación al Grammy por Mejor Actuación Tropical Latina.</p>
+      <div class="nuance">⚠️ Matiz académico: La canción es debatida hoy — el podcast <em>La Brega</em> (WNYC Studios) presenta voces trans que critican el enfoque de la canción como transifóbico. Este debate es útil para mostrar cómo los textos culturales son reinterpretados históricamente.</div>
+      <div style="margin-top:0.8rem;">
+        <a class="source-tag purple" href="https://www.wnycstudios.org/podcasts/la-brega/articles/el-gran-varon-who-was-simon" target="_blank">🎙 La Brega · WNYC · análisis crítico</a>
+        <a class="source-tag gold" href="https://en.wikipedia.org/wiki/El_gran_var%C3%B3n" target="_blank">📖 Wikipedia · El Gran Varón</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- IDENTIDAD -->
+  <section class="section" id="identidad">
+    <div class="sec-header">
+      <div class="sec-dot" style="background:var(--verde)"></div>
+      <div>
+        <h2>Identidad, Raza y Resistencia Cultural</h2>
+        <p style="font-size:0.85rem;color:#7a6a5a;margin-top:0.3rem;">Afrolatinidad · Negritud · Identidad transnacional</p>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-label">Marco teórico</div>
+      <h3>La salsa como "liberación expresiva" afrolatina</h3>
+      <p>Marisol Berríos-Miranda argumenta que la salsa es fundamentalmente una expresión afrolatina que desafía jerarquías opresivas y afirma la identidad latina a través de la participación colectiva. Las letras de Blades y Palmieri articularon mensajes de empoderamiento y resistencia racial que resonaban con las comunidades negras y latinas en el periodo del movimiento de derechos civiles.</p>
+      <a class="source-tag green" href="https://www.redalyc.org/pdf/377/37716211.pdf" target="_blank">📄 Redalyc · Salsa Music as Expressive Liberation (PDF)</a>
+    </div>
+
+    <div class="card">
+      <div class="card-label">Identidad colectiva</div>
+      <h3>La salsa como "esfera pública alternativa"</h3>
+      <p>Marisol Negrón (Duke University Press, 2024) demuestra que la estética nuyorricana de la salsa desafió las nociones dominantes de ser estadounidense o puertorriqueño, produciendo una esfera pública alternativa en la que los puertorriqueños pobres y de clase trabajadora podían resistir la racialización y el poder colonial.</p>
+      <a class="source-tag" href="https://read.dukeupress.edu/books/book/3413/Made-in-NuYoRicoFania-Records-Latin-Music-and" target="_blank">📚 Duke University Press · Negrón 2024 · Made in NuYoRico</a>
+    </div>
+
+    <div class="card">
+      <div class="card-label">Colombia y la ruta afro</div>
+      <h3>Cali: resistencia, identidad regional y salsa</h3>
+      <p>En Colombia, la salsa funcionó como puente entre la alegría popular y el miedo ante la violencia política, explorando identidades "de manera diferente al pensamiento colonial, reclamándolas, subvirtiéndolas y destacándolas con orgullo". La música afro-caribeña en contextos como Cali se convirtió en un archivo rítmico de memorias vividas que el Estado no podía reconciliar.</p>
+      <a class="source-tag orange" href="https://www.irreview.org/articles/2026/3/2/right-foot-forward-left-foot-back" target="_blank">📄 IRReview · Colombia y la protesta musical (2026)</a>
+    </div>
+
+    <div class="card">
+      <div class="card-label">Análisis de contenido</div>
+      <h3>Padilla (1989): la salsa como identidad compartida panlatina</h3>
+      <p>Un análisis de contenido de letras de salsa popular realizado por Felix Padilla (Hispanic Journal of Behavioral Sciences, 1989) reveló la emergencia de temas culturales que enfatizaban las vidas compartidas de los grupos hispanohablantes en EE.UU. — la salsa no solo habla de individuos sino de un "nosotros" colectivo latino.</p>
+      <a class="source-tag" href="https://journals.sagepub.com/doi/abs/10.1177/07399863890111003" target="_blank">📄 SAGE · Padilla 1989 · Hispanic Journal of Behavioral Sciences</a>
+    </div>
+  </section>
+
+  <!-- RUTA GEOGRÁFICA -->
+  <section class="section" id="ruta">
+    <div class="sec-header">
+      <div class="sec-dot" style="background:var(--dorado)"></div>
+      <div>
+        <h2>La Ruta Geográfica de la Salsa</h2>
+        <p style="font-size:0.85rem;color:#7a6a5a;margin-top:0.3rem;">De las raíces afrocaribeñas a la expansión transnacional</p>
+      </div>
+    </div>
+
+    <p style="font-size:0.9rem;line-height:1.7;margin-bottom:1.4rem;color:#4a3a2a;">La salsa es un fenómeno transnacional que conecta identidad, migración y cultura. Este mapa conceptual muestra las cuatro ciudades/regiones clave para tu investigación:</p>
+
+    <div class="map-grid">
+      <div class="map-pin cuba">
+        <div class="pin-label">📍 Raíces musicales</div>
+        <div class="pin-emoji">🇨🇺</div>
+        <h4>Cuba</h4>
+        <p>La base afrocubana: son montuno, guaracha, cha-cha-chá, rumba. Sin Cuba no hay salsa. Aunque Cuba misma no llamó "salsa" a su música, sus ritmos son el esqueleto del género.</p>
+      </div>
+      <div class="map-pin pr">
+        <div class="pin-label">📍 Identidad colonial</div>
+        <div class="pin-emoji">🇵🇷</div>
+        <h4>Puerto Rico</h4>
+        <p>La bomba y la plena puertorriqueña informan la identidad de la salsa. El estatus colonial de Puerto Rico motivó profundamente las contribuciones creativas de los músicos nuyorricanos.</p>
+      </div>
+      <div class="map-pin ny">
+        <div class="pin-label">📍 Desarrollo y protesta</div>
+        <div class="pin-emoji">🗽</div>
+        <h4>Nueva York</h4>
+        <p>El Bronx y Spanish Harlem: donde la salsa adquiere su voz de protesta. Fania Records, los Young Lords, Eddie Palmieri. La salsa dura nace aquí como respuesta al racismo y la exclusión.</p>
+      </div>
+      <div class="map-pin cali">
+        <div class="pin-label">📍 Capital de la salsa</div>
+        <div class="pin-emoji">🇨🇴</div>
+        <h4>Cali, Colombia</h4>
+        <p>Expansión latinoamericana y reinvención del género. En Cali, la salsa se convirtió en identidad regional y herramienta de resistencia ante la violencia política. Las "verbenas" calenas son actos de resistencia cultural.</p>
+      </div>
+    </div>
+
+    <div class="card" style="background:#f0f7f4; border-color:rgba(26,74,53,0.15);">
+      <div class="card-label" style="color:var(--verde)">💡 Nota para tu paper</div>
+      <h3>El argumento transnacional</h3>
+      <p>Para fortalecer tu tesis, usa el concepto de "transnacionalismo" como marco teórico. La salsa no es simplemente "música de Nueva York" ni "música caribeña" — es un género que existe en los espacios entre naciones, conectando diásporas y articulando identidades que ningún Estado-nación reconocía. Esto lo diferencia de otros géneros de protesta más localizados como el corrido mexicano o la nueva canción chilena.</p>
+    </div>
+  </section>
+
+  <!-- COMERCIALIZACIÓN -->
+  <section class="section" id="comercial">
+    <div class="sec-header">
+      <div class="sec-dot" style="background:#e0e0e0"></div>
+      <div>
+        <h2>Comercialización y el Legado de Protesta</h2>
+        <p style="font-size:0.85rem;color:#7a6a5a;margin-top:0.3rem;">Salsa romántica vs. salsa dura · Tensión arte–mercado</p>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-label">Tensión central</div>
+      <h3>De la denuncia a la romantización</h3>
+      <p>En los años 80–90, la "salsa romántica" desplazó a la "salsa dura" en el mercado. Los críticos de la época — y académicos como Christopher Washburne — la describieron como una forma comercializada y diluida del género original. El contenido político cedió ante las baladas románticas diseñadas para audiencias más amplias.</p>
+      <a class="source-tag" href="https://en.wikipedia.org/wiki/Salsa_music" target="_blank">📖 Wikipedia · Salsa Music · sección comercialización</a>
+    </div>
+
+    <div class="card">
+      <div class="card-label">La paradoja de Fania</div>
+      <h3>Comercialización desde adentro</h3>
+      <p>La misma Fania Records que dio voz a la protesta también buscó penetrar el mercado mainstream anglosajón en los 70. A medida que crecía, los productores trabajaron para "oscurecer la conexión con East Harlem", tratando de hacer de la salsa un género de apelación universal. Esta tensión entre autenticidad y comercialización es una paradoja central del género que enriquece tu análisis.</p>
+      <a class="source-tag gold" href="https://www.uspto.gov/learning-and-resources/journeys-innovation/historical-stories/inventing-salsa" target="_blank">🏛 USPTO · Inventing Salsa</a>
+    </div>
+
+    <div class="card" style="background:#fff8f0; border-color:rgba(196,81,26,0.15);">
+      <div class="card-label" style="color:var(--naranja)">✍️ Argumento para tu conclusión</div>
+      <h3>El legado permanece</h3>
+      <p>A pesar de la comercialización, el legado de protesta de la salsa permanece vivo en el canon. Las canciones de Blades, Colón y Lavoe siguen siendo referenciadas en movimientos sociales contemporáneos en América Latina. Jonathan Ritter (SAGE, 2023) documenta cómo el activismo musical latinoamericano "continúa creciendo y adaptándose" en referencia a movilizaciones actuales sobre activismo ambiental, derechos indígenas y de mujeres.</p>
+      <a class="source-tag orange" href="https://journals.sagepub.com/doi/10.1177/0094582X231201636" target="_blank">📄 SAGE Journals · Ritter 2023</a>
+    </div>
+  </section>
+
+  <!-- FUENTES -->
+  <section class="section" id="fuentes">
+    <div class="sec-header">
+      <div class="sec-dot" style="background:var(--dorado)"></div>
+      <div>
+        <h2>Bibliografía Académica</h2>
+        <p style="font-size:0.85rem;color:#7a6a5a;margin-top:0.3rem;">Fuentes verificadas · Ordenadas por tipo</p>
+      </div>
+    </div>
+
+    <p style="font-size:0.85rem;color:#6a5a4a;margin-bottom:1.3rem;font-style:italic;">Nota: Verifica el formato de citación requerido (APA, MLA, Chicago) con tu profesor. Las fechas de acceso se añaden para fuentes digitales.</p>
+
+    <div class="bib-entry">
+      <div class="bib-type">📚 Libro · Duke University Press</div>
+      Negrón, Marisol. (2024). <em>Made in NuYoRico: Fania Records, Latin Music, and Salsa's Nuyorican Meanings.</em> Duke University Press.
+    </div>
+
+    <div class="bib-entry">
+      <div class="bib-type">📄 Artículo académico · SAGE Journals</div>
+      Ritter, Jonathan. (2023). "Music, Politics, and Social Movements in Latin America." <em>Latin American Perspectives,</em> SAGE Publications. DOI: 10.1177/0094582X231201636
+    </div>
+
+    <div class="bib-entry">
+      <div class="bib-type">📄 Artículo académico · Hispanic Journal of Behavioral Sciences</div>
+      Padilla, Felix M. (1989). "Salsa Music as a Cultural Expression of Latino Consciousness and Unity." <em>Hispanic Journal of Behavioral Sciences,</em> 11(1). SAGE Publications.
+    </div>
+
+    <div class="bib-entry">
+      <div class="bib-type">📄 Artículo académico · Redalyc / Academia.edu</div>
+      Berríos-Miranda, Marisol. (n.d.). "Salsa Music as Expressive Liberation." Disponible en: Academia.edu y Redalyc (PDF abierto).
+    </div>
+
+    <div class="bib-entry">
+      <div class="bib-type">📄 Artículo académico · Imaginations Journal</div>
+      Autor. (2012). "In Possession of a Stolen Weapon: From John Gay's Macheath to Rubén Blades' Pedro Navaja." <em>Imaginations: Journal of Cross-Cultural Image Studies.</em> University of Alberta.
+    </div>
+
+    <div class="bib-entry">
+      <div class="bib-type">🏛 Fuente gubernamental</div>
+      Antonio, Marjorie Justine. "Salsa Music and Social Movements: The Young Lords, Nuyoricans, and Salsa for Political Activism." <em>National Park Service.</em> www.nps.gov
+    </div>
+
+    <div class="bib-entry">
+      <div class="bib-type">📄 Base de datos académica</div>
+      EBSCO Research Starters. "Rubén Blades." Disponible en bases de datos universitarias.
+    </div>
+
+    <div class="bib-entry">
+      <div class="bib-type">🎙 Podcast académico</div>
+      <em>La Brega: The Puerto Rican Experience in Eight Songs,</em> Episodio 2: "El Gran Varón — Who Was Simón?" WNYC Studios / Futuro Media. (2023).
+    </div>
+
+    <div class="bib-entry">
+      <div class="bib-type">🌐 Fuente periodística revisada</div>
+      IRReview. (2026, marzo). "Right Foot Forward, Left Foot Back: The Power of Music in Colombian Protests." <em>International Relations Review.</em>
+    </div>
+  </section>
+
+  <!-- CHECKLIST -->
+  <section class="section" id="checklist">
+    <div class="sec-header">
+      <div class="sec-dot" style="background:var(--borgona)"></div>
+      <div>
+        <h2>Lista de Progreso del Paper</h2>
+        <p style="font-size:0.85rem;color:#7a6a5a;margin-top:0.3rem;">Haz clic en cada tarea para marcarla</p>
+      </div>
+    </div>
+
+    <div class="progress-bar-wrap">
+      <div class="progress-bar" id="progressBar" style="width:0%"></div>
+    </div>
+    <div class="progress-label" id="progressLabel">0 de 12 completadas</div>
+
+    <div id="checklistItems">
+      <div class="checklist-item" onclick="toggleCheck(this)">
+        <div class="check-box">✓</div>
+        <div class="check-text">📌 Definir y refinar la tesis central del paper</div>
+      </div>
+      <div class="checklist-item" onclick="toggleCheck(this)">
+        <div class="check-box">✓</div>
+        <div class="check-text">📖 Leer: Berríos-Miranda · "Salsa Music as Expressive Liberation" (Redalyc PDF — acceso gratuito)</div>
+      </div>
+      <div class="checklist-item" onclick="toggleCheck(this)">
+        <div class="check-box">✓</div>
+        <div class="check-text">📖 Leer: Padilla (1989) · "Salsa Music as a Cultural Expression" (SAGE — buscar en biblioteca)</div>
+      </div>
+      <div class="checklist-item" onclick="toggleCheck(this)">
+        <div class="check-box">✓</div>
+        <div class="check-text">📖 Explorar: Negrón (2024) · <em>Made in NuYoRico</em> · Duke University Press (puede estar en biblioteca universitaria)</div>
+      </div>
+      <div class="checklist-item" onclick="toggleCheck(this)">
+        <div class="check-box">✓</div>
+        <div class="check-text">🎵 Análisis textual: escuchar y anotar "Plástico" y "Pedro Navaja" con atención a las metáforas sociales</div>
+      </div>
+      <div class="checklist-item" onclick="toggleCheck(this)">
+        <div class="check-box">✓</div>
+        <div class="check-text">🎵 Análisis textual: "El Gran Varón" — incluir la perspectiva crítica del podcast <em>La Brega</em></div>
+      </div>
+      <div class="checklist-item" onclick="toggleCheck(this)">
+        <div class="check-box">✓</div>
+        <div class="check-text">🏛 Revisar la fuente del National Park Service sobre los Young Lords y la salsa política</div>
+      </div>
+      <div class="checklist-item" onclick="toggleCheck(this)">
+        <div class="check-box">✓</div>
+        <div class="check-text">🗺 Desarrollar el argumento transnacional (Cuba → Puerto Rico → Nueva York → Cali)</div>
+      </div>
+      <div class="checklist-item" onclick="toggleCheck(this)">
+        <div class="check-box">✓</div>
+        <div class="check-text">📝 Escribir la sección de Origen e Contexto Histórico (1,000–1,500 palabras estimadas)</div>
+      </div>
+      <div class="checklist-item" onclick="toggleCheck(this)">
+        <div class="check-box">✓</div>
+        <div class="check-text">📝 Escribir la sección de Identidad y Resistencia Afrolatina</div>
+      </div>
+      <div class="checklist-item" onclick="toggleCheck(this)">
+        <div class="check-box">✓</div>
+        <div class="check-text">📝 Escribir la sección de Comercialización y legado de protesta</div>
+      </div>
+      <div class="checklist-item" onclick="toggleCheck(this)">
+        <div class="check-box">✓</div>
+        <div class="check-text">📚 Compilar y formatear la bibliografía final (verificar formato con tu profesor)</div>
+      </div>
+    </div>
+  </section>
+
+</div>
+
+<script>
+  function showTab(id) {
+    document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+    document.getElementById(id).classList.add('active');
+    event.target.classList.add('active');
+  }
+
+  function toggleCheck(item) {
+    item.classList.toggle('done');
+    updateProgress();
+  }
+
+  function updateProgress() {
+    const all = document.querySelectorAll('.checklist-item');
+    const done = document.querySelectorAll('.checklist-item.done');
+    const pct = Math.round((done.length / all.length) * 100);
+    document.getElementById('progressBar').style.width = pct + '%';
+    document.getElementById('progressLabel').textContent = done.length + ' de ' + all.length + ' completadas — ' + pct + '%';
+  }
+</script>
+</body>
+</html>
